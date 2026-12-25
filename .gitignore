@@ -1,0 +1,21 @@
+# Dependencies & web build
+node_modules/
+dist/
+releases/
+
+# Android build artifacts & local config
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/www/
+
+# Signing keys (never commit private keystores)
+*.jks
+*.keystore
+
+# Editor & OS files
+.idea/
+.vscode/
+.DS_Store
+*.log

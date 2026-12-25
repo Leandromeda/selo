@@ -1,0 +1,61 @@
+plugins {
+    id 'com.android.application'
+}
+
+def releaseKeystorePath = System.getenv("SELO_KEYSTORE_PATH") ?: "selo-release.jks"
+def releaseKeystoreFile = file(releaseKeystorePath)
+
+android {
+    namespace 'app.selo.contatos'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "app.selo.contatos"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        release {
+            if (releaseKeystoreFile.exists()) {
+                storeFile releaseKeystoreFile
+                storePassword System.getenv("SELO_KEYSTORE_PASSWORD") ?: "selo-android-release"
+                keyAlias System.getenv("SELO_KEY_ALIAS") ?: "selo"
+                keyPassword System.getenv("SELO_KEY_PASSWORD") ?: "selo-android-release"
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig releaseKeystoreFile.exists() ? signingConfigs.release : signingConfigs.debug
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            applicationIdSuffix ".debug"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        resources {
+            excludes += ['/META-INF/{AL2.0,LGPL2.1}']
+        }
+    }
+}
+
+dependencies {
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.activity:activity:1.9.2'
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'androidx.webkit:webkit:1.12.1'
+}

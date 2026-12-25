@@ -1,0 +1,56 @@
+:root {
+  /* Warm Obsidian Nightlife Palette — OLED friendly, discreet, zero eye strain */
+  --bg-base: #0b0b0d;
+  --bg-elevated: #141418;
+  --bg-surface: #1b1b20;
+  --bg-surface-hover: #232329;
+  --bg-input: #111115;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --border-focus: rgba(216, 195, 165, 0.55);
+
+  --text-primary: #f4f2ee;
+  --text-secondary: #a19e98;
+  --text-muted: #686661;
+
+  /* Refined Champagne / Warm Sand Accent */
+  --accent: #d8c3a5;
+  --accent-hover: #e5d4bb;
+  --accent-ink: #111113;
+  --accent-soft: rgba(216, 195, 165, 0.11);
+
+  /* Platform subtle semantic tones (used inside restricted area only) */
+  --wa-fg: #6ee7a0;
+  --wa-bg: rgba(37, 211, 102, 0.1);
+  --wa-border: rgba(110, 231, 160, 0.22);
+
+  --ig-fg: #f7a0b0;
+  --ig-bg: rgba(244, 132, 152, 0.1);
+  --ig-border: rgba(247, 160, 176, 0.22);
+
+  --google-fg: #8ec5ff;
+  --google-bg: rgba(122, 184, 255, 0.1);
+  --google-border: rgba(142, 197, 255, 0.22);
+
+  --danger-fg: #f28b82;
+  --danger-bg: rgba(242, 139, 130, 0.1);
+
+  --success-fg: #7de0a8;
+  --success-bg: rgba(125, 224, 168, 0.12);
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radii & Spacing */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 18px 48px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-sheet: 0 -14px 48px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
